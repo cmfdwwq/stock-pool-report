@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>豆豆股票池 · 深度分析报告</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    font-family: -apple-system, "Noto Sans SC", "PingFang SC", sans-serif;
+    background: #0d1117;
+    color: #c9d1d9;
+    line-height: 1.6;
+    padding: 20px;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.header {
+    text-align: center;
+    padding: 30px 0;
+    border-bottom: 1px solid #30363d;
+    margin-bottom: 30px;
+}
+.header h1 {
+    font-size: 28px;
+    background: linear-gradient(135deg, #58a6ff, #bc8cff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+}
+.header p { color: #8b949e; font-size: 14px; }
+.stock-card {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    overflow: hidden;
+}
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    background: #1c2128;
+    border-bottom: 1px solid #30363d;
+}
+.stock-title h2 { font-size: 20px; color: #fff; }
+.stock-code { font-size: 13px; color: #8b949e; }
+.stock-price { text-align: right; }
+.stock-price .price { font-size: 28px; font-weight: 700; color: #fff; }
+.pct-change { font-size: 16px; margin-left: 8px; font-weight: 600; }
+.up { color: #00c864; }
+.down { color: #ff6b6b; }
+.flat { color: #8b949e; }
+.score-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 24px;
+    background: rgba(88,166,255,0.05);
+    border-bottom: 1px solid #30363d;
+}
+.score-label { font-size: 13px; color: #8b949e; }
+.score-value { font-size: 18px; font-weight: 700; }
+.score-stars { font-size: 16px; color: #ffc800; letter-spacing: 2px; }
+.card-body { padding: 24px; }
+.row { display: flex; gap: 24px; flex-wrap: wrap; }
+.col { flex: 1; min-width: 300px; }
+.col h4 { font-size: 14px; color: #8b949e; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.indicator-table { width: 100%; border-collapse: collapse; }
+.indicator-table td {
+    padding: 8px 4px;
+    border-bottom: 1px solid #21262d;
+    font-size: 14px;
+}
+.indicator-table td.value {
+    font-weight: 600;
+    text-align: right;
+    color: #58a6ff;
+}
+.bullish { color: #00c864 !important; }
+.slight-bull { color: #58a6ff !important; }
+.neutral { color: #ffc800 !important; }
+.slight-bear { color: #ffa657 !important; }
+.bearish { color: #ff6b6b !important; }
+.notes { display: flex; flex-wrap: wrap; gap: 6px; }
+.note-item {
+    padding: 4px 10px;
+    background: #21262d;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #c9d1d9;
+}
+.footer {
+    text-align: center;
+    padding: 30px;
+    color: #484f58;
+    font-size: 13px;
+    border-top: 1px solid #30363d;
+    margin-top: 30px;
+}
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding: 10px;
+    background: #161b22;
+    border-radius: 8px;
+    justify-content: center;
+}
+.nav a {
+    padding: 6px 14px;
+    background: #21262d;
+    border-radius: 6px;
+    color: #c9d1d9;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+.nav a:hover { background: #30363d; color: #58a6ff; }
+@media (max-width: 600px) {
+    .card-header { flex-direction: column; text-align: center; gap: 8px; }
+    .stock-price { text-align: center; }
+    .col { min-width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📈 豆豆股票池 · 深度分析报告</h1>
+        <p>原有持仓 6 只股票全面诊断 | 2026年5月15日生成</p>
+    </div>
+    
+    <div class="nav">
+        <a href="#stock1">星湖科技</a>
+        <a href="#stock2">陕西煤业</a>
+        <a href="#stock3">光迅科技</a>
+        <a href="#stock4">智微智能</a>
+        <a href="#stock5">东方财富</a>
+        <a href="#stock6">海康威视</a>
+    </div>
+    
+    
+<div class="stock-card" id="600866SH">
+    <div class="card-header">
+        <div class="stock-title">
+            <h2>星湖科技</h2>
+            <span class="stock-code">600866.SH · 食品添加剂/医药原料</span>
+        </div>
+        <div class="stock-price">
+            <span class="price">5.82</span>
+            <span class="pct-change down">-1.69%</span>
+        </div>
+    </div>
+    
+    <div class="score-bar">
+        <div class="score-label">豆豆评分</div>
+        <div class="score-value" style="color: #ff6464">37/100</div>
+        <div class="score-stars">★★★☆☆☆☆☆☆☆</div>
+    </div>
+    
+    <div class="card-body">
+        <div class="row">
+            <div class="col">
+                <h4>📊 核心指标</h4>
+                <table class="indicator-table">
+                    <tr><td>市盈率(PE)</td><td class="value">21.12</td><td>市净率(PB)</td><td class="value">--</td></tr>
+                    <tr><td>ROE</td><td class="value">-0.57%</td><td>毛利率</td><td class="value">7.65%</td></tr>
+                    <tr><td>EPS</td><td class="value">-0.03</td><td>每股净资产</td><td class="value">4.92</td></tr>
+                    <tr><td>总市值</td><td class="value">96.70</td><td>换手率</td><td class="value">--</td></tr>
+                    <tr><td>营收增长</td><td class="value">-7.41%</td><td>利润增长</td><td class="value">-109.89%</td></tr>
+                    <tr><td>资产负债率</td><td class="value">51.69%</td><td>量比</td><td class="value">--</td></tr>
+                </table>
+            </div>
+            <div class="col">
+                <h4>📈 技术面 & 资金</h4>
+                <table class="indicator-table">
+                    <tr><td>趋势研判</td><td class="value bearish">空头排列 ↓</td></tr>
+                    <tr><td>近60日涨跌</td><td class="value">-20.27%</td></tr>
+                    <tr><td>主力净流入率</td><td class="value down">-7.25%</td></tr>
+                    <tr><td>特大单买入占比</td><td class="value">-4.20%</td></tr>
+                </table>
+                <h4 style="margin-top:16px">📋 评分理由</h4>
+                <div class="notes">
+                    <div class="note-item">👍 估值合理(PE<30)</div><div class="note-item">⚠️ 利润同比下滑</div><div class="note-item">⚠️ ROE为负</div><div class="note-item">📉 技术面空头排列</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="stock-card" id="601225SH">
+    <div class="card-header">
+        <div class="stock-title">
+            <h2>陕西煤业</h2>
+            <span class="stock-code">601225.SH · 煤炭开采/能源</span>
+        </div>
+        <div class="stock-price">
+            <span class="price">23.34</span>
+            <span class="pct-change down">-0.47%</span>
+        </div>
+    </div>
+    
+    <div class="score-bar">
+        <div class="score-label">豆豆评分</div>
+        <div class="score-value" style="color: #ffc800">54/100</div>
+        <div class="score-stars">★★★★★☆☆☆☆☆</div>
+    </div>
+    
+    <div class="card-body">
+        <div class="row">
+            <div class="col">
+                <h4>📊 核心指标</h4>
+                <table class="indicator-table">
+                    <tr><td>市盈率(PE)</td><td class="value">13.99</td><td>市净率(PB)</td><td class="value">--</td></tr>
+                    <tr><td>ROE</td><td class="value">4.23%</td><td>毛利率</td><td class="value">31.12%</td></tr>
+                    <tr><td>EPS</td><td class="value">0.43</td><td>每股净资产</td><td class="value">10.53</td></tr>
+                    <tr><td>总市值</td><td class="value">2262.81</td><td>换手率</td><td class="value">--</td></tr>
+                    <tr><td>营收增长</td><td class="value">-3.01%</td><td>利润增长</td><td class="value">-12.38%</td></tr>
+                    <tr><td>资产负债率</td><td class="value">40.10%</td><td>量比</td><td class="value">--</td></tr>
+                </table>
+            </div>
+            <div class="col">
+                <h4>📈 技术面 & 资金</h4>
+                <table class="indicator-table">
+                    <tr><td>趋势研判</td><td class="value bearish">空头排列 ↓</td></tr>
+                    <tr><td>近60日涨跌</td><td class="value">-0.6%</td></tr>
+                    <tr><td>主力净流入率</td><td class="value down">-0.76%</td></tr>
+                    <tr><td>特大单买入占比</td><td class="value">-0.80%</td></tr>
+                </table>
+                <h4 style="margin-top:16px">📋 评分理由</h4>
+                <div class="notes">
+                    <div class="note-item">✅ 低估值(PE<15)</div><div class="note-item">⚠️ 利润同比下滑</div><div class="note-item">📉 技术面空头排列</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="stock-card" id="002281SZ">
+    <div class="card-header">
+        <div class="stock-title">
+            <h2>光迅科技</h2>
+            <span class="stock-code">002281.SZ · 光通信器件/AI算力</span>
+        </div>
+        <div class="stock-price">
+            <span class="price">203.80</span>
+            <span class="pct-change up">2.94%</span>
+        </div>
+    </div>
+    
+    <div class="score-bar">
+        <div class="score-label">豆豆评分</div>
+        <div class="score-value" style="color: #00c864">80/100</div>
+        <div class="score-stars">★★★★★★★★☆☆</div>
+    </div>
+    
+    <div class="card-body">
+        <div class="row">
+            <div class="col">
+                <h4>📊 核心指标</h4>
+                <table class="indicator-table">
+                    <tr><td>市盈率(PE)</td><td class="value">158.68</td><td>市净率(PB)</td><td class="value">--</td></tr>
+                    <tr><td>ROE</td><td class="value">2.35%</td><td>毛利率</td><td class="value">26.83%</td></tr>
+                    <tr><td>EPS</td><td class="value">0.30</td><td>每股净资产</td><td class="value">12.82</td></tr>
+                    <tr><td>总市值</td><td class="value">1644.01</td><td>换手率</td><td class="value">--</td></tr>
+                    <tr><td>营收增长</td><td class="value">24.79%</td><td>利润增长</td><td class="value">59.76%</td></tr>
+                    <tr><td>资产负债率</td><td class="value">43.13%</td><td>量比</td><td class="value">--</td></tr>
+                </table>
+            </div>
+            <div class="col">
+                <h4>📈 技术面 & 资金</h4>
+                <table class="indicator-table">
+                    <tr><td>趋势研判</td><td class="value bullish">多头排列 ↑</td></tr>
+                    <tr><td>近60日涨跌</td><td class="value">177.88%</td></tr>
+                    <tr><td>主力净流入率</td><td class="value down">-2.44%</td></tr>
+                    <tr><td>特大单买入占比</td><td class="value">0.29%</td></tr>
+                </table>
+                <h4 style="margin-top:16px">📋 评分理由</h4>
+                <div class="notes">
+                    <div class="note-item">⚠️ 高估值(PE>100)</div><div class="note-item">🚀 利润高速增长>30%</div><div class="note-item">📈 技术面多头排列</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="stock-card" id="001339SZ">
+    <div class="card-header">
+        <div class="stock-title">
+            <h2>智微智能</h2>
+            <span class="stock-code">001339.SZ · AI算力/边缘计算</span>
+        </div>
+        <div class="stock-price">
+            <span class="price">103.70</span>
+            <span class="pct-change down">-0.99%</span>
+        </div>
+    </div>
+    
+    <div class="score-bar">
+        <div class="score-label">豆豆评分</div>
+        <div class="score-value" style="color: #00c864">85/100</div>
+        <div class="score-stars">★★★★★★★★☆☆</div>
+    </div>
+    
+    <div class="card-body">
+        <div class="row">
+            <div class="col">
+                <h4>📊 核心指标</h4>
+                <table class="indicator-table">
+                    <tr><td>市盈率(PE)</td><td class="value">109.94</td><td>市净率(PB)</td><td class="value">--</td></tr>
+                    <tr><td>ROE</td><td class="value">4.73%</td><td>毛利率</td><td class="value">31.02%</td></tr>
+                    <tr><td>EPS</td><td class="value">0.43</td><td>每股净资产</td><td class="value">9.36</td></tr>
+                    <tr><td>总市值</td><td class="value">261.63</td><td>换手率</td><td class="value">--</td></tr>
+                    <tr><td>营收增长</td><td class="value">52.96%</td><td>利润增长</td><td class="value">159.13%</td></tr>
+                    <tr><td>资产负债率</td><td class="value">70.93%</td><td>量比</td><td class="value">--</td></tr>
+                </table>
+            </div>
+            <div class="col">
+                <h4>📈 技术面 & 资金</h4>
+                <table class="indicator-table">
+                    <tr><td>趋势研判</td><td class="value bullish">多头排列 ↑</td></tr>
+                    <tr><td>近60日涨跌</td><td class="value">89.96%</td></tr>
+                    <tr><td>主力净流入率</td><td class="value up">0.26%</td></tr>
+                    <tr><td>特大单买入占比</td><td class="value">1.92%</td></tr>
+                </table>
+                <h4 style="margin-top:16px">📋 评分理由</h4>
+                <div class="notes">
+                    <div class="note-item">⚠️ 高估值(PE>100)</div><div class="note-item">🚀 利润高速增长>30%</div><div class="note-item">📊 营收高速增长>30%</div><div class="note-item">📈 技术面多头排列</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="stock-card" id="300059SZ">
+    <div class="card-header">
+        <div class="stock-title">
+            <h2>东方财富</h2>
+            <span class="stock-code">300059.SZ · 互联网券商/金融科技</span>
+        </div>
+        <div class="stock-price">
+            <span class="price">20.18</span>
+            <span class="pct-change down">-4.27%</span>
+        </div>
+    </div>
+    
+    <div class="score-bar">
+        <div class="score-label">豆豆评分</div>
+        <div class="score-value" style="color: #00c864">85/100</div>
+        <div class="score-stars">★★★★★★★★☆☆</div>
+    </div>
+    
+    <div class="card-body">
+        <div class="row">
+            <div class="col">
+                <h4>📊 核心指标</h4>
+                <table class="indicator-table">
+                    <tr><td>市盈率(PE)</td><td class="value">24.33</td><td>市净率(PB)</td><td class="value">--</td></tr>
+                    <tr><td>ROE</td><td class="value">3.99%</td><td>毛利率</td><td class="value">85.71%</td></tr>
+                    <tr><td>EPS</td><td class="value">0.24</td><td>每股净资产</td><td class="value">6.05</td></tr>
+                    <tr><td>总市值</td><td class="value">3189.25</td><td>换手率</td><td class="value">--</td></tr>
+                    <tr><td>营收增长</td><td class="value">44.34%</td><td>利润增长</td><td class="value">37.67%</td></tr>
+                    <tr><td>资产负债率</td><td class="value">78.27%</td><td>量比</td><td class="value">--</td></tr>
+                </table>
+            </div>
+            <div class="col">
+                <h4>📈 技术面 & 资金</h4>
+                <table class="indicator-table">
+                    <tr><td>趋势研判</td><td class="value bearish">空头排列 ↓</td></tr>
+                    <tr><td>近60日涨跌</td><td class="value">-9.95%</td></tr>
+                    <tr><td>主力净流入率</td><td class="value down">-18.99%</td></tr>
+                    <tr><td>特大单买入占比</td><td class="value">-17.09%</td></tr>
+                </table>
+                <h4 style="margin-top:16px">📋 评分理由</h4>
+                <div class="notes">
+                    <div class="note-item">👍 估值合理(PE<30)</div><div class="note-item">🚀 利润高速增长>30%</div><div class="note-item">📊 营收高速增长>30%</div><div class="note-item">🛡️ 高毛利率>40%</div><div class="note-item">⚠️ 主力资金大幅流出</div><div class="note-item">📉 技术面空头排列</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="stock-card" id="002415SZ">
+    <div class="card-header">
+        <div class="stock-title">
+            <h2>海康威视</h2>
+            <span class="stock-code">002415.SZ · 安防/AI视觉/物联网</span>
+        </div>
+        <div class="stock-price">
+            <span class="price">33.45</span>
+            <span class="pct-change down">-3.02%</span>
+        </div>
+    </div>
+    
+    <div class="score-bar">
+        <div class="score-label">豆豆评分</div>
+        <div class="score-value" style="color: #00c864">88/100</div>
+        <div class="score-stars">★★★★★★★★☆☆</div>
+    </div>
+    
+    <div class="card-body">
+        <div class="row">
+            <div class="col">
+                <h4>📊 核心指标</h4>
+                <table class="indicator-table">
+                    <tr><td>市盈率(PE)</td><td class="value">20.52</td><td>市净率(PB)</td><td class="value">--</td></tr>
+                    <tr><td>ROE</td><td class="value">3.28%</td><td>毛利率</td><td class="value">49.09%</td></tr>
+                    <tr><td>EPS</td><td class="value">0.30</td><td>每股净资产</td><td class="value">9.39</td></tr>
+                    <tr><td>总市值</td><td class="value">3065.65</td><td>换手率</td><td class="value">--</td></tr>
+                    <tr><td>营收增长</td><td class="value">11.78%</td><td>利润增长</td><td class="value">36.42%</td></tr>
+                    <tr><td>资产负债率</td><td class="value">30.26%</td><td>量比</td><td class="value">--</td></tr>
+                </table>
+            </div>
+            <div class="col">
+                <h4>📈 技术面 & 资金</h4>
+                <table class="indicator-table">
+                    <tr><td>趋势研判</td><td class="value slight-bear">短期偏空 ↘</td></tr>
+                    <tr><td>近60日涨跌</td><td class="value">3.43%</td></tr>
+                    <tr><td>主力净流入率</td><td class="value down">-13.04%</td></tr>
+                    <tr><td>特大单买入占比</td><td class="value">-4.90%</td></tr>
+                </table>
+                <h4 style="margin-top:16px">📋 评分理由</h4>
+                <div class="notes">
+                    <div class="note-item">👍 估值合理(PE<30)</div><div class="note-item">🚀 利润高速增长>30%</div><div class="note-item">🛡️ 高毛利率>40%</div><div class="note-item">⚠️ 主力资金大幅流出</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    
+    <div class="footer">
+        数据来源：梦影API(data.diemeng.chat) + 腾讯财经 · 由豆豆 🫘 自动生成<br>
+        评分仅供参考，不构成投资建议
+    </div>
+</div>
+</body>
+</html>
